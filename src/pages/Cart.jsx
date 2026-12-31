@@ -1,182 +1,190 @@
-import { useEffect, useState } from "react";
-import { Col, Container, Row, Button, Form, FloatingLabel } from "react-bootstrap";
-import { useDispatch, useSelector } from "react-redux";
-import { PaystackButton } from "react-paystack"; 
-import { toast } from "react-toastify";
-import { Link } from "react-router-dom";
-import { addToCart, decreaseQty, deleteProduct, clearCart } from "../app/features/cart/cartSlice";
-import { verifyPayment, getPaystackKey } from "../api"; 
-import "./cart.css"; 
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { Link, useNavigate } from 'react-router-dom';
+import { addToCart, decreaseQty, deleteProduct } from '../app/features/cart/cartSlice';
+import { formatNaira } from '../utils/catalogHelpers';
+import './cart.css';
 
 const Cart = () => {
   const { cartList } = useSelector((state) => state.cart);
-  const { user } = useSelector((state) => state.auth); 
   const dispatch = useDispatch();
-
-  const [email, setEmail] = useState(user?.email || "");
-  const [name, setName] = useState(user?.name || "");
-  const [phone, setPhone] = useState(user?.phone || "");
-  const [address, setAddress] = useState(""); 
-  const [paystackKey, setPaystackKey] = useState(""); 
-
-  useEffect(() => {
-    if (user) {
-        setEmail(user.email);
-        setName(user.name);
-        setPhone(user.phone || "");
-    }
-  }, [user]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const fetchKey = async () => {
-        try {
-            const key = await getPaystackKey();
-            setPaystackKey(key);
-        } catch (error) {
-            console.error("Key Error:", error);
-        }
-    };
-    fetchKey();
   }, []);
 
-  const totalPrice = cartList.reduce((price, item) => price + item.qty * item.price, 0);
-
-  const handleSuccess = async (referenceObj) => {
-    // Robustly extract reference string
-    const refString = referenceObj.reference || referenceObj.trxref || referenceObj;
-    console.log(">>> Paystack Success! Ref:", refString);
-    
-    toast.info("Processing order...");
-
-    const payload = {
-        reference: refString,
-        cartItems: cartList,
-        address: address,
-        user: user || null,
-        guestDetails: user ? null : { name, email, phone }
-    };
-
-    try {
-        const result = await verifyPayment(payload);
-        console.log(">>> Backend Result:", result);
-        
-        if (result.success) {
-            dispatch(clearCart());
-            toast.success("Order Placed Successfully!");
-        } else {
-            toast.error("Order creation failed.");
-        }
-    } catch (error) {
-        console.error(">>> Order Error:", error);
-        toast.error("Network error while creating order.");
-    }
-  };
-
-  const handleClose = () => toast.info("Payment cancelled.");
-
-  const componentProps = {
-    email,
-    amount: totalPrice * 100,
-    metadata: { 
-      name, 
-      phone, 
-      address,
-      cartItems: cartList // Added this to pass the cart to the webhook
-    },
-    publicKey: paystackKey,
-    text: `Pay ₦${totalPrice.toLocaleString()}`,
-    onSuccess: handleSuccess,
-    onClose: handleClose,
-  };
-
-  const isValid = email && name && phone && address && paystackKey;
+  const totalItems = cartList.reduce((sum, item) => sum + Number(item.qty || 1), 0);
+  const subtotal = cartList.reduce((sum, item) => sum + Number(item.qty || 1) * Number(item.price || 0), 0);
+  const hasRxItem = cartList.some((item) => Boolean(item.isPrescriptionRequired));
 
   return (
-    <section className="cart-page-wrapper py-5">
-      <Container>
+    <section className="qm-cart-page">
+      <div className="qm-container">
+        <nav className="qm-breadcrumb" aria-label="Breadcrumb">
+          <Link to="/">Catalog</Link>
+          <span>›</span>
+          <span className="current">Cart</span>
+        </nav>
+
         {cartList.length === 0 ? (
-          <div className="empty-cart-container">
-             <div style={{ color: '#0f3460', marginBottom: '20px' }}>
-                <i className="fa-solid fa-basket-shopping fa-4x"></i>
-             </div>
-             <h2 className="mb-3 fw-bold">Your Cart is Empty</h2>
-             <p className="text-muted mb-4">Looks like you haven't made your choice yet.</p>
-             <Link to="/shop">
-                <Button variant="primary" size="lg" style={{background: '#0f3460', border: 'none', padding: '12px 35px', borderRadius: '30px'}}>
-                    Start Shopping
-                </Button>
-             </Link>
+          <div className="qm-empty-cart">
+            <div className="qm-empty-cart-icon">
+              <i className="fa-solid fa-basket-shopping fa-2x" />
+            </div>
+            <h1>Your cart is empty</h1>
+            <p>Browse our NAFDAC-verified medications or look up your previous refills to get started.</p>
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <Link to="/" className="qm-pill-btn qm-pill-btn-primary">
+                Browse all medications
+              </Link>
+              <Link to="/refills" className="qm-pill-btn qm-pill-btn-outline">
+                Find my refills
+              </Link>
+            </div>
           </div>
         ) : (
-          <Row className="g-4">
-            <Col lg={8} md={7}>
-               <h4 className="mb-4 fw-bold text-dark">Shopping Cart ({cartList.length})</h4>
-               {cartList.map((item) => (
-                  <div className="cart-item-card p-3" key={item.id}>
-                    <Row className="align-items-center">
-                      <Col xs={3} sm={2}>
-                        <div className="cart-img-wrapper">
-                            <img src={item.imgUrl} alt={item.productName} />
-                        </div>
-                      </Col>
-                      <Col xs={9} sm={10}>
-                         <Row className="align-items-center h-100">
-                             <Col md={5} className="mb-2 mb-md-0">
-                                 <div className="product-title">{item.productName}</div>
-                                 <div className="unit-price">₦{item.price.toLocaleString()} / unit</div>
-                             </Col>
-                             <Col md={3} className="mb-2 mb-md-0 d-flex justify-content-start justify-content-md-center">
-                                 <div className="qty-control-group">
-                                     <button className="qty-btn" onClick={() => dispatch(decreaseQty(item))}>
-                                        <i className="fa-solid fa-minus"></i>
-                                     </button>
-                                     <span className="qty-display">{item.qty}</span>
-                                     <button className="qty-btn" onClick={() => dispatch(addToCart({product:item, num:1}))}>
-                                        <i className="fa-solid fa-plus"></i>
-                                     </button>
-                                 </div>
-                             </Col>
-                             <Col md={4} className="d-flex justify-content-between align-items-center justify-content-md-end">
-                                 <div className="total-price me-3">₦{(item.price * item.qty).toLocaleString()}</div>
-                                 <Button variant="link" className="remove-btn p-0" onClick={() => dispatch(deleteProduct(item))}>
-                                     <i className="fa-regular fa-trash-can"></i>
-                                 </Button>
-                             </Col>
-                         </Row>
-                      </Col>
-                    </Row>
-                  </div>
-               ))}
-            </Col>
-            <Col lg={4} md={5}>
-              <div className="checkout-card">
-                <div className="checkout-header">
-                    <h5 className="mb-0 fw-bold"><i className="fa-solid fa-lock me-2"></i> Secure Checkout</h5>
-                </div>
-                <div className="checkout-body">
-                    <div className="summary-row"><span>Subtotal</span><span className="fw-bold text-dark">₦{totalPrice.toLocaleString()}.00</span></div>
-                    <div className="summary-row"><span>Delivery Fee</span><span className="text-success" style={{fontSize: '0.9em'}}>Calculated at next step</span></div>
-                    <div className="total-row"><span>Total</span><span style={{color: '#0f3460'}}>₦{totalPrice.toLocaleString()}</span></div>
+          <>
+            <div className="qm-cart-head">
+              <h1>Your cart</h1>
+              <span>
+                {totalItems} item{totalItems === 1 ? '' : 's'}
+              </span>
+            </div>
 
-                    <div className="checkout-form">
-                        <h6 className="mb-3 text-uppercase small fw-bold text-muted" style={{letterSpacing:'1px'}}>Shipping Details</h6>
-                        <FloatingLabel controlId="floatingName" label="Full Name" className="form-label-group"><Form.Control type="text" value={name} onChange={(e) => setName(e.target.value)} /></FloatingLabel>
-                        <FloatingLabel controlId="floatingEmail" label="Email Address" className="form-label-group"><Form.Control type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></FloatingLabel>
-                        <FloatingLabel controlId="floatingPhone" label="Phone Number" className="form-label-group"><Form.Control type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} /></FloatingLabel>
-                        <FloatingLabel controlId="floatingAddress" label="Delivery Address" className="form-label-group"><Form.Control as="textarea" style={{ height: '80px' }} value={address} onChange={(e) => setAddress(e.target.value)} /></FloatingLabel>
-
-                        <div className="mt-4">
-                            {isValid ? <PaystackButton className="pay-btn" {...componentProps} /> : <button className="pay-btn" disabled>{!paystackKey ? "Connecting..." : "Fill Details to Pay"}</button>}
-                        </div>
-                        <div className="secure-badge"><i className="fa-solid fa-shield-halved"></i><span>Secured by <strong>Paystack</strong></span></div>
-                    </div>
+            {hasRxItem && (
+              <div className="qm-rx-notice" style={{ marginBottom: '20px' }}>
+                <div className="qm-rx-notice-icon">Rx</div>
+                <div>
+                  <strong>Prescription item(s) in your cart</strong>
+                  <p>
+                    Our pharmacist will confirm your prescription before dispatch. You can share it
+                    via WhatsApp or present it at store pickup.
+                  </p>
                 </div>
               </div>
-            </Col>
-          </Row>
+            )}
+
+            <div className="qm-cart-layout">
+              {/* Left: Cart Items */}
+              <div>
+                <div className="qm-cart-items-list">
+                  {cartList.map((item) => (
+                    <div className="qm-cart-item" key={item.id}>
+                      <Link
+                        to={item.isBundle ? `/products/${String(item.id).replace('bundle-', '')}?kind=bundle` : `/products/${item.id}`}
+                        className="qm-cart-item-img"
+                      >
+                        {item.imgUrl ? (
+                          <img src={item.imgUrl} alt={item.productName} />
+                        ) : (
+                          <i className="fa-solid fa-capsules" style={{ color: 'var(--qm-brand-green)', fontSize: '1.5rem' }} />
+                        )}
+                      </Link>
+
+                      <div className="qm-cart-item-info">
+                        <div className="qm-cart-item-top">
+                          <div>
+                            <Link
+                              to={item.isBundle ? `/products/${String(item.id).replace('bundle-', '')}?kind=bundle` : `/products/${item.id}`}
+                              className="qm-cart-item-title"
+                            >
+                              {item.productName}
+                            </Link>
+                            <div className="qm-cart-item-meta">
+                              <span className="qm-badge qm-badge-unit">{item.volume || 'UNIT'}</span>
+                              {item.isPrescriptionRequired && <span className="qm-badge qm-badge-rx">Rx</span>}
+                              <span className="qm-unit-price-text">{formatNaira(item.price)} each</span>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            className="qm-remove-btn"
+                            onClick={() => dispatch(deleteProduct(item))}
+                            aria-label={`Remove ${item.productName}`}
+                            title="Remove item"
+                          >
+                            <i className="fa-regular fa-trash-can" />
+                          </button>
+                        </div>
+
+                        <div className="qm-cart-item-bottom">
+                          <div className="qm-qty-stepper qm-qty-stepper-sm">
+                            <button
+                              type="button"
+                              onClick={() => dispatch(decreaseQty(item))}
+                              aria-label="Decrease quantity"
+                            >
+                              −
+                            </button>
+                            <span className="qm-qty-value">{item.qty}</span>
+                            <button
+                              type="button"
+                              onClick={() => dispatch(addToCart({ product: item, num: 1 }))}
+                              aria-label="Increase quantity"
+                            >
+                              +
+                            </button>
+                          </div>
+
+                          <div className="qm-line-price">{formatNaira(item.price * item.qty)}</div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div style={{ marginTop: '18px' }}>
+                  <Link to="/" className="qm-continue-link">
+                    ← Continue shopping
+                  </Link>
+                </div>
+              </div>
+
+              {/* Right: Order Summary */}
+              <aside className="qm-summary-card">
+                <h2>Order summary</h2>
+
+                <div className="qm-summary-line">
+                  <span>Subtotal ({totalItems} items)</span>
+                  <strong>{formatNaira(subtotal)}</strong>
+                </div>
+                <div className="qm-summary-line">
+                  <span>Delivery</span>
+                  <span style={{ color: 'var(--qm-primary-hover)', fontWeight: 700 }}>
+                    Calculated at checkout
+                  </span>
+                </div>
+
+                <div className="qm-summary-divider" />
+
+                <div className="qm-summary-total">
+                  <span>Estimated total</span>
+                  <strong>{formatNaira(subtotal)}</strong>
+                </div>
+
+                <button
+                  type="button"
+                  className="qm-pill-btn qm-pill-btn-primary"
+                  style={{ width: '100%', height: '48px', marginTop: '16px', fontSize: '0.96rem' }}
+                  onClick={() => navigate('/checkout')}
+                >
+                  Proceed to checkout ›
+                </button>
+
+                <div className="qm-secure-note">
+                  <i className="fa-solid fa-lock" />
+                  <span>
+                    Secure checkout via <strong>Paystack</strong>. We never store your card details.
+                    Encrypted end-to-end.
+                  </span>
+                </div>
+              </aside>
+            </div>
+          </>
         )}
-      </Container>
+      </div>
     </section>
   );
 };

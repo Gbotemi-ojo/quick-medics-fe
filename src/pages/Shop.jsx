@@ -1,139 +1,143 @@
-import { Col, Container, Row } from "react-bootstrap";
-import FilterSelect from "../components/FilterSelect";
-import SearchBar from "../components/SeachBar/SearchBar";
-import { Fragment, useState, useEffect } from "react";
-import ShopList from "../components/ShopList";
-import Banner from "../components/Banner/Banner";
-import useWindowScrollToTop from "../hooks/useWindowScrollToTop";
-import { useSearchParams } from "react-router-dom"; 
-import { EXTERNAL_API_URL } from "../api";
-import "./shop.css"; // We will create this file next
+import React, { useEffect, useState } from 'react';
+import { useSearchParams, Link } from 'react-router-dom';
+import CategoryPills from '../components/CategoryPills';
+import ProductCard from '../components/ProductCard/ProductCard';
+import CatalogPagination from '../components/CatalogPagination';
+import EasyReorderBand from '../components/EasyReorderBand';
+import useWindowScrollToTop from '../hooks/useWindowScrollToTop';
+import { fetchCategories, fetchDrugsCatalog } from '../api';
+import { formatCategoryTitle, mapApiDrugToProduct } from '../utils/catalogHelpers';
 
-// API URL
-const API_URL = `${EXTERNAL_API_URL}/drugs`;
+const PAGE_LIMIT = 20;
 
 const Shop = () => {
-  const [products, setProducts] = useState([]); 
-  const [loading, setLoading] = useState(true);
-  const [bannerTitle, setBannerTitle] = useState("Shop");
-  
-  // Pagination States
+  useWindowScrollToTop();
+  const [searchParams] = useSearchParams();
+  const searchTerm = searchParams.get('search') || searchParams.get('q') || '';
+  const categoryParam = searchParams.get('category') || '';
+
+  const [categories, setCategories] = useState([]);
+  const [products, setProducts] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const PAGE_LIMIT = 12; 
-
-  const [searchParams] = useSearchParams();
-  useWindowScrollToTop();
+  const [totalItems, setTotalItems] = useState(0);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchParams]);
+  }, [searchTerm, categoryParam]);
 
   useEffect(() => {
-    const fetchProducts = async () => {
+    fetchCategories().then((cats) => setCategories(cats || []));
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    const load = async () => {
       setLoading(true);
-      const searchTerm = searchParams.get('search') || '';
-      const categoryParam = searchParams.get('category') || '';
-      
-      if(searchTerm) setBannerTitle(`Results for "${searchTerm}"`);
-      else if(categoryParam) setBannerTitle(categoryParam.charAt(0).toUpperCase() + categoryParam.slice(1));
-      else setBannerTitle("Shop");
-
       try {
-        let url = `${API_URL}?limit=${PAGE_LIMIT}&page=${currentPage}`;
-        if(searchTerm) url += `&search=${encodeURIComponent(searchTerm)}`;
-        if(categoryParam) url += `&category=${encodeURIComponent(categoryParam)}`;
-
-        const response = await fetch(url);
-        const result = await response.json();
-        
-        if (result.success && result.data.items) {
-          const mappedProducts = result.data.items.map(item => ({
-            id: item.id.toString(),
-            productName: item.name,
-            imgUrl: item.image || "https://via.placeholder.com/200",
-            category: item.category ? item.category.toLowerCase() : "general",
-            price: Number(item.price),
-            shortDesc: item.category,
-            description: item.name,
-            discount: 0, 
-            avgRating: 4.5,
-          }));
-          setProducts(mappedProducts);
-          setTotalPages(result.data.totalPages || 1);
-        } else {
-            setProducts([]);
-            setTotalPages(1);
-        }
-      } catch (error) {
-        console.error("Failed to fetch products:", error);
+        const res = await fetchDrugsCatalog({
+          page: currentPage,
+          limit: PAGE_LIMIT,
+          search: searchTerm,
+          category: categoryParam,
+          sortBy: 'name',
+          sortOrder: 'asc',
+        });
+        if (!active) return;
+        setProducts((res.items || []).map(mapApiDrugToProduct));
+        setTotalItems(Number(res.totalItems || 0));
+        setTotalPages(Number(res.totalPages || 1));
+      } catch (err) {
+        console.error(err);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
-    fetchProducts();
-  }, [searchParams, currentPage]); 
+    load();
+    return () => {
+      active = false;
+    };
+  }, [searchTerm, categoryParam, currentPage]);
 
-  const handleNext = () => {
-    if (currentPage < totalPages) { setCurrentPage(prev => prev + 1); window.scrollTo(0, 400); }
-  };
-  const handlePrev = () => {
-    if (currentPage > 1) { setCurrentPage(prev => prev - 1); window.scrollTo(0, 400); }
-  };
+  const title = searchTerm
+    ? `Results for “${searchTerm}”`
+    : categoryParam
+    ? formatCategoryTitle(categoryParam)
+    : 'All medications';
 
   return (
-    <Fragment>
-      <Banner title={bannerTitle} />
-      
-      <section className="shop-filter-section">
-        <Container>
-          {/* Floating Filter Card */}
-          <div className="filter-card">
-            <Row className="align-items-center g-3">
-              <Col md={4} sm={12}>
-                <div className="filter-wrapper">
-                    <FilterSelect />
-                </div>
-              </Col>
-              <Col md={8} sm={12}>
-                <div className="search-wrapper">
-                    <SearchBar />
-                </div>
-              </Col>
-            </Row>
+    <div>
+      <CategoryPills categories={categories} activeCategory={categoryParam} />
+
+      <section className="qm-section">
+        <div className="qm-container">
+          <div className="qm-section-header">
+            <div>
+              <h1 className="qm-section-title">{title}</h1>
+              <p className="qm-section-subtitle">
+                {loading
+                  ? 'Loading catalog...'
+                  : `${totalItems.toLocaleString()} product${totalItems === 1 ? '' : 's'}`}
+              </p>
+            </div>
+            {(searchTerm || categoryParam) && (
+              <Link to="/" className="qm-pill-btn qm-pill-btn-outline">
+                ← All medications
+              </Link>
+            )}
           </div>
-        </Container>
+
+          {loading ? (
+            <div className="qm-product-grid">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <div key={i} className="qm-skeleton-card">
+                  <div className="qm-skeleton-box" style={{ height: '150px', marginBottom: '12px' }} />
+                  <div className="qm-skeleton-box" style={{ height: '16px', width: '75%', marginBottom: '8px' }} />
+                  <div className="qm-skeleton-box" style={{ height: '36px', borderRadius: '9999px' }} />
+                </div>
+              ))}
+            </div>
+          ) : products.length === 0 ? (
+            <div
+              style={{
+                textAlign: 'center',
+                padding: '50px 20px',
+                border: '1px solid var(--qm-border)',
+                borderRadius: '18px',
+                background: '#fafcfb',
+              }}
+            >
+              <h3 style={{ fontWeight: 800 }}>No medications found</h3>
+              <p style={{ color: 'var(--qm-muted)', marginBottom: '18px' }}>
+                Try another search term or browse all medications.
+              </p>
+              <Link to="/" className="qm-pill-btn qm-pill-btn-primary">
+                Browse all medications
+              </Link>
+            </div>
+          ) : (
+            <>
+              <div className="qm-product-grid">
+                {products.map((item) => (
+                  <ProductCard key={item.id} productItem={item} />
+                ))}
+              </div>
+              <CatalogPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={(p) => {
+                  setCurrentPage(p);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            </>
+          )}
+        </div>
       </section>
 
-      <section className="shop-product-area">
-        <Container>
-          {loading ? (
-             <div className="shop-loading">Loading products...</div>
-          ) : products.length === 0 ? (
-             <div className="shop-empty">
-                 <h3>No products found</h3>
-                 <p>Try checking your spelling or using general terms like "Malaria"</p>
-             </div>
-          ) : (
-             <>
-               <ShopList productItems={products} />
-               
-               {totalPages > 1 && (
-                 <div className="pagination-container">
-                    <button className="page-btn" onClick={handlePrev} disabled={currentPage === 1}>
-                      <i className="fa fa-chevron-left"></i> Prev
-                    </button>
-                    <span className="page-info">Page {currentPage} of {totalPages}</span>
-                    <button className="page-btn" onClick={handleNext} disabled={currentPage === totalPages}>
-                      Next <i className="fa fa-chevron-right"></i>
-                    </button>
-                 </div>
-               )}
-             </>
-          )}
-        </Container>
-      </section>
-    </Fragment>
+      <EasyReorderBand />
+    </div>
   );
 };
 

@@ -1,411 +1,399 @@
-/* --- General Styles & Variables --- */
-:root {
-    --lime-500: #84cc16;
-    --lime-600: #65a30d;
-    --gray-100: #f3f4f6;
-    --gray-200: #e5e7eb;
-    --gray-300: #d1d5db;
-    --gray-500: #6b7280;
-    --gray-700: #374151;
-    --gray-800: #1f2937;
-    --text-color: #1f2937;
-    --white-color: #ffffff;
-    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+.qm-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--qm-border);
 }
 
-body {
-    margin: 0;
-    font-family: var(--font-sans);
+.qm-header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 74px;
+  padding: 10px 0;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
+.qm-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
 }
 
-button {
-    border: none;
-    background: none;
-    cursor: pointer;
-    padding: 0;
+.qm-brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--qm-border);
 }
 
-.container {
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
+.qm-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
 }
 
-@media (min-width: 640px) {
-    .container { max-width: 640px; }
-}
-@media (min-width: 768px) {
-    .container { max-width: 768px; }
-}
-@media (min-width: 1024px) {
-    .container { max-width: 1024px; }
-}
-@media (min-width: 1280px) {
-    .container { max-width: 1280px; }
+.qm-brand-name {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--qm-ink);
+  letter-spacing: -0.025em;
 }
 
-
-/* --- Header & Bars --- */
-.navbar-header {
-    background-color: var(--white-color);
-    color: var(--text-color);
-    font-family: var(--font-sans);
+.qm-brand-meta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--qm-primary-hover);
+  margin-top: 2px;
 }
 
-.top-bar {
-    background-color: var(--gray-800);
-    color: var(--white-color);
-    font-size: 0.75rem;
-    padding: 0.5rem 0;
-    display: none; /* Hidden on mobile */
+/* Search Pill */
+.qm-search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 520px;
 }
 
-.top-bar-content, .top-bar-actions, .top-bar-link {
-    display: flex;
-    align-items: center;
+.qm-search-icon {
+  position: absolute;
+  left: 16px;
+  color: var(--qm-muted);
+  display: flex;
+  pointer-events: none;
 }
 
-.top-bar-content {
-    justify-content: space-between;
+.qm-search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 40px 0 44px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--qm-border);
+  background: #f8faf9;
+  font-size: 0.9rem;
+  color: var(--qm-ink);
+  font-family: inherit;
+  transition: all 0.16s ease;
 }
 
-.top-bar-actions {
-    gap: 1rem;
+.qm-search-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--qm-primary);
+  box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.1);
 }
 
-.top-bar-link:hover {
-    color: var(--lime-500);
+.qm-search-clear {
+  position: absolute;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: #e5ece7;
+  color: var(--qm-ink);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.promo-bar {
-    background-color: var(--lime-500);
-    color: var(--white-color);
-    font-size: 0.875rem;
-    font-weight: 700;
-    padding: 0.5rem 0;
-    text-align: center;
+.qm-search-mobile {
+  display: none;
+  max-width: none;
+  margin-bottom: 12px;
 }
 
-.promo-bar p {
-    margin: 0;
-    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+/* Header Right Actions */
+.qm-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
-@keyframes pulse {
-    50% { opacity: .5; }
+.qm-quick-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 4px;
 }
 
-/* --- Main Navigation --- */
-.main-nav-wrapper {
-    transition: all 0.3s ease-in-out;
-    position: relative;
-    background-color: var(--white-color);
+.qm-quick-links a {
+  padding: 7px 11px;
+  border-radius: 9999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--qm-ink-soft);
+  transition: all 0.15s ease;
 }
 
-.fixed-nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 50;
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+.qm-quick-links a:hover,
+.qm-quick-links a.active {
+  background: var(--qm-brand-tint);
+  color: var(--qm-primary);
 }
 
-.main-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 5rem;
+/* WhatsApp Pharmacist Pill */
+.qm-wa-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: #ecfdf3;
+  border: 1.5px solid #86efac;
+  color: #0e6f3b;
+  transition: all 0.15s ease;
 }
 
-.logo {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--lime-600);
-}
-.logo:hover {
-    color: var(--lime-500); /* Slightly lighter green on hover */
-    text-decoration: none;
+.qm-wa-pill:hover {
+  background: #dcfce7;
+  border-color: #25d366;
+  color: #0a582e;
 }
 
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+.qm-wa-pill-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
 }
 
-/* --- Search Bar --- */
-.desktop-search-container {
-    flex-grow: 1;
-    max-width: 42rem; /* xl */
-    margin: 0 2rem;
-    display: none; /* Hidden on mobile/tablet */
+.qm-wa-pill-text small {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #15803d;
 }
 
-.search-wrapper {
-    display: flex;
-    width: 100%;
-    border: 1px solid var(--gray-300);
-    border-radius: 0.375rem;
-    overflow: hidden;
+.qm-wa-pill-text strong {
+  font-size: 0.82rem;
+  font-weight: 800;
 }
 
-.search-input {
-    width: 100%;
-    padding: 0.5rem 1rem;
-    border: none;
-    outline: none;
+.qm-icon-circle {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--qm-border);
+  background: #ffffff;
+  color: var(--qm-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
 
-.category-select-wrapper {
-    display: flex;
-    align-items: center;
-    padding: 0 1rem;
-    background-color: var(--gray-100);
-    border-left: 1px solid var(--gray-300);
+.qm-icon-circle:hover {
+  border-color: var(--qm-primary);
+  color: var(--qm-primary);
+  background: var(--qm-brand-tint);
 }
 
-.category-select {
-    background: transparent;
-    border: none;
-    outline: none;
-    font-size: 0.875rem;
+.qm-wa-circle {
+  display: none;
+  background: #ecfdf3;
+  border-color: #86efac;
+  color: #16a34a;
 }
 
-.search-button {
-    background-color: var(--lime-500);
-    color: var(--white-color);
-    padding: 0 1rem;
-    transition: background-color 0.2s;
+.qm-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: #e11d48;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
 }
 
-.search-button:hover {
-    background-color: var(--lime-600);
+.qm-mobile-menu-btn {
+  display: none;
+  font-size: 1.1rem;
 }
 
-.mobile-search-bar {
-    padding: 1rem 0;
+/* Account Dropdown */
+.qm-account-wrap {
+  position: relative;
 }
 
-/* --- Nav Actions & Icons --- */
-.account-link {
-    display: none; /* Hidden on mobile */
-    align-items: center;
-    gap: 0.5rem;
-}
-.account-link:hover {
-    color: var(--lime-500);
-}
-.account-link p {
-    margin: 0;
-    font-size: 0.875rem;
-    font-weight: 600;
-}
-.account-subtitle {
-    font-size: 0.75rem !important;
-    color: var(--gray-500);
-    font-weight: 400 !important;
+.qm-dropdown-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
 }
 
-.cart-link {
-    position: relative;
-    display: flex;
-    align-items: center;
-    padding: 0.5rem;
+.qm-account-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 220px;
+  background: #ffffff;
+  border: 1px solid var(--qm-border);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(11, 31, 20, 0.14);
+  padding: 8px;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
 }
 
-.cart-link:hover {
-    color: var(--lime-500);
+.qm-dropdown-header {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--qm-border);
+  margin-bottom: 6px;
 }
 
-.cart-badge {
-    position: absolute;
-    top: -0.25rem;
-    right: -0.25rem;
-    background-color: var(--lime-500);
-    color: var(--white-color);
-    font-size: 0.75rem;
-    border-radius: 9999px;
-    height: 1.25rem;
-    width: 1.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.qm-dropdown-header strong {
+  display: block;
+  font-size: 0.9rem;
 }
 
-.cart-text {
-    display: none; /* hidden on mobile/tablet */
-    margin-left: 0.5rem;
-    font-size: 0.875rem;
+.qm-dropdown-header span {
+  font-size: 0.76rem;
+  color: var(--qm-muted);
+  word-break: break-all;
 }
 
-.mobile-icon-btn, .mobile-user-icon {
-    padding: 0.5rem;
+.qm-account-dropdown a,
+.qm-account-dropdown button {
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--qm-ink);
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
 }
 
-.mobile-user-icon {
-    display: inline-block;
+.qm-account-dropdown a:hover,
+.qm-account-dropdown button:hover {
+  background: var(--qm-brand-tint);
+  color: var(--qm-primary);
 }
 
-.mobile-icon-btn:hover, .mobile-user-icon:hover {
-    color: var(--lime-500);
+.qm-account-dropdown button.danger {
+  color: var(--qm-danger);
 }
 
-/* --- Bottom Links Bar --- */
-.bottom-links-bar {
-    border-top: 1px solid var(--gray-200);
-    display: none; /* Hidden on mobile/tablet */
+/* Mobile Drawer */
+.qm-mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 31, 20, 0.5);
+  z-index: 90;
+  display: flex;
+  justify-content: flex-end;
 }
 
-.nav-links-list {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    height: 3rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 0.875rem;
-    font-weight: 500;
+.qm-mobile-drawer {
+  width: 300px;
+  max-width: 85vw;
+  background: #ffffff;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
 }
 
-.nav-link-item {
-    position: relative;
+.qm-mobile-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--qm-border);
 }
 
-.nav-link {
-    display: flex;
-    align-items: center;
+.qm-mobile-drawer-head button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--qm-border);
+  background: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
 }
 
-.nav-link:hover {
-    color: var(--lime-500);
+.qm-mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 14px;
+  overflow-y: auto;
 }
 
-.nav-link-item:hover .dropdown-menu {
-    display: block;
+.qm-mobile-nav a,
+.qm-mobile-nav button {
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--qm-ink);
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
 }
 
-.dropdown-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    background-color: var(--white-color);
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    border: 1px solid var(--gray-200);
-    border-radius: 0.375rem;
-    padding: 1rem;
-    width: 14rem;
+.qm-mobile-nav a:hover {
+  background: var(--qm-brand-tint);
+  color: var(--qm-primary);
+}
+
+.qm-mobile-nav button.danger {
+  color: var(--qm-danger);
+}
+
+.qm-mobile-divider {
+  height: 1px;
+  background: var(--qm-border);
+  margin: 8px 0;
+}
+
+@media (max-width: 1140px) {
+  .qm-quick-links {
     display: none;
-    z-index: 50;
+  }
+  .qm-mobile-menu-btn {
+    display: inline-flex;
+  }
 }
 
-/* --- Mobile Menu --- */
-.mobile-menu-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 100;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease-in-out;
-}
-
-.mobile-menu-overlay.open {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.mobile-menu-panel {
-    position: fixed;
-    top: 0;
-    right: 0;
-    height: 100%;
-    width: 80%;
-    max-width: 24rem;
-    background-color: var(--white-color);
-    box-shadow: -2px 0 15px rgba(0,0,0,0.2);
-    transform: translateX(100%);
-    transition: transform 0.3s ease-in-out;
-}
-
-.mobile-menu-panel.open {
-    transform: translateX(0);
-}
-
-.mobile-menu-header {
+@media (max-width: 900px) {
+  .qm-header-main {
+    min-height: 62px;
+    padding: 8px 0;
+  }
+  .qm-search-desktop {
+    display: none;
+  }
+  .qm-search-mobile {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem;
-    border-bottom: 1px solid var(--gray-200);
-}
-
-.mobile-menu-header h2 {
-    margin: 0;
-    font-size: 1.125rem;
-    font-weight: 700;
-}
-
-.mobile-menu-nav ul {
-    margin: 0;
-    padding: 1rem;
-    list-style: none;
-}
-.mobile-menu-nav li {
-    padding: 0.5rem 0;
-}
-
-.mobile-nav-link {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.5rem 0;
-    color: var(--gray-700);
-}
-
-.mobile-nav-link:hover {
-    color: var(--lime-500);
-}
-
-
-/* --- Icons --- */
-.icon-small { width: 1rem; height: 1rem; }
-.icon-medium { width: 1.5rem; height: 1.5rem; }
-.icon-large { width: 1.75rem; height: 1.75rem; }
-.icon-whatsapp { width: 1.25rem; height: 1.25rem; color: #25D366; }
-.icon-chevron { width: 1rem; height: 1rem; margin-left: 0.25rem; }
-
-
-/* --- Responsive Breakpoints --- */
-
-/* Medium devices (tablets, 768px and up) */
-@media (min-width: 768px) {
-    .top-bar { display: block; }
-    .account-link { display: flex; }
-    .mobile-user-icon { display: none; }
-}
-
-/* Large devices (desktops, 1024px and up) */
-@media (min-width: 1024px) {
-    .desktop-search-container { display: flex; }
-    .bottom-links-bar { display: block; }
-    .mobile-icon-btn { display: none; }
-    .mobile-search-bar { display: none; }
-}
-
-/* Extra large devices (large desktops, 1280px and up) */
-@media (min-width: 1280px) {
-    .cart-text { display: inline; }
+  }
+  .qm-wa-pill {
+    display: none;
+  }
+  .qm-wa-circle {
+    display: inline-flex;
+  }
 }

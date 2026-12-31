@@ -1,121 +1,168 @@
-/* Container: Clean, white card */
-.product-card-modern {
-    background: #ffffff;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px; /* Slightly tighter radius */
-    padding: 15px;
-    cursor: pointer;
-    transition: all 0.2s ease-in-out;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-    overflow: hidden;
+.qm-drug-card {
+  background: #ffffff;
+  border: 1px solid var(--qm-border);
+  border-radius: var(--qm-radius-card);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
-/* Hover: Subtle shadow, no massive movement */
-.product-card-modern:hover {
-    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
-    border-color: #5bb318;
+.qm-drug-card:hover {
+  transform: translateY(-3px);
+  border-color: #b7dfc3;
+  box-shadow: 0 14px 30px rgba(20, 83, 45, 0.08);
 }
 
-/* Image Box */
-.img-container {
-    width: 100%;
-    height: 180px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 15px;
-    background: #ffffff; /* Pure white background like reference */
-    padding: 10px;
+.qm-drug-card-badges {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 24px;
+  margin-bottom: 10px;
 }
 
-.img-container img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    transition: transform 0.3s ease;
+.qm-drug-badges-left {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
-.product-card-modern:hover img {
-    transform: scale(1.05);
+.qm-drug-img-box {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  background: #fafcfb;
+  border: 1px solid #f0f4f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
 }
 
-/* Typography - Title */
-.product-info {
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
+.qm-drug-img-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.25s ease;
 }
 
-.product-info .title {
-    font-size: 15px; /* Clean, professional size */
-    font-weight: 600; /* Semi-bold, not heavy */
-    color: #333;
-    margin-bottom: 10px;
-    line-height: 1.4;
-    /* Limit to 2 lines */
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    height: 42px; 
+.qm-drug-card:hover .qm-drug-img-box img {
+  transform: scale(1.04);
 }
 
-/* Price Section - MATCHING YOUR SCREENSHOT */
-.price-row {
-    margin-top: auto; 
-    margin-bottom: 15px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.qm-drug-img-fallback {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--qm-brand-tint);
+  color: var(--qm-brand-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
 }
 
-.price-row .price {
-    font-size: 18px;
-    font-weight: 700; /* Bold */
-    color: #0f3460; /* NAVY BLUE - Matches 'prefer.png' */
+.qm-drug-stock-row {
+  margin-bottom: 8px;
 }
 
-.price-row .original-price {
-    font-size: 13px;
-    color: #999;
-    text-decoration: line-through;
-    font-weight: 400;
+.qm-drug-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
-/* Discount Badge */
-.badge-discount {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background: #ff4757; /* Standard Red */
-    color: white;
-    font-size: 11px;
-    padding: 3px 8px;
-    border-radius: 4px; /* Boxy radius */
-    z-index: 2;
+.qm-drug-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--qm-ink);
+  line-height: 1.32;
+  margin: 0 0 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.5em;
 }
 
-/* Button - MATCHING YOUR SCREENSHOT */
-.add-to-cart-btn {
-    width: 100%;
-    background: #5bb318; /* Solid Lime Green */
-    color: #ffffff; /* White Text */
-    border: none;
-    padding: 10px;
-    border-radius: 5px; /* Slight rounded corners, NOT pill */
-    font-weight: 600;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s ease;
-    gap: 8px;
+.qm-drug-api {
+  font-size: 0.78rem;
+  color: var(--qm-muted);
+  margin: 0 0 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.add-to-cart-btn:hover {
-    background: #4a9413; /* Darker Green on hover */
+.qm-drug-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: auto;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.qm-drug-price {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--qm-ink);
+}
+
+.qm-drug-old-price {
+  font-size: 0.8rem;
+  color: #94a39a;
+  text-decoration: line-through;
+}
+
+.qm-drug-qty-meta {
+  margin-left: auto;
+  font-size: 0.74rem;
+  color: var(--qm-muted);
+  font-weight: 600;
+}
+
+.qm-drug-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.qm-drug-add-btn {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 0.84rem;
+}
+
+.qm-drug-wa-btn {
+  width: 100%;
+  padding: 7px 12px;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 600px) {
+  .qm-drug-card {
+    padding: 11px;
+    border-radius: 14px;
+  }
+  .qm-drug-title {
+    font-size: 0.86rem;
+  }
+  .qm-drug-price {
+    font-size: 0.98rem;
+  }
+  .qm-drug-add-btn {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+  .qm-drug-wa-btn {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
 }

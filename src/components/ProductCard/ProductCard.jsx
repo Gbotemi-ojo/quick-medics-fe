@@ -1,75 +1,129 @@
-import { Col } from "react-bootstrap";
-import "./product-card.css"; 
-import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
-import { useDispatch } from "react-redux";
-import { addToCart } from "../../app/features/cart/cartSlice"; 
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import { useDispatch } from 'react-redux';
+import { addToCart } from '../../app/features/cart/cartSlice';
+import { buildWhatsAppProductUrl, formatNaira } from '../../utils/catalogHelpers';
+import './product-card.css';
 
-const ProductCard = ({ title, productItem }) => {
+const ProductCard = ({ productItem }) => {
   const dispatch = useDispatch();
-  const router = useNavigate();
+  const navigate = useNavigate();
+  const [imgError, setImgError] = useState(false);
 
-  const handleClick = () => {
-    router(`/shop/${productItem.id}`);
+  if (!productItem) return null;
+
+  const stock = Number(productItem.stock ?? 10);
+  const isOutOfStock = stock <= 0;
+  const isLowStock = stock > 0 && stock <= 5;
+  const hasDiscount = Number(productItem.discount || 0) > 0;
+  const originalPrice = hasDiscount
+    ? Math.round(productItem.price / (1 - productItem.discount / 100))
+    : 0;
+
+  const handleOpenDetail = () => {
+    navigate(`/products/${productItem.id}`);
   };
 
   const handleAdd = (e) => {
     e.stopPropagation();
+    if (isOutOfStock) return;
     dispatch(addToCart({ product: productItem, num: 1 }));
-    toast.success("Added to cart!");
+    toast.success(`Added ${productItem.productName} to cart`);
   };
 
-  const hasDiscount = productItem.discount > 0;
-  const originalPrice = hasDiscount 
-    ? productItem.price / (1 - productItem.discount / 100)
-    : 0;
-
   return (
-    <Col lg={3} md={4} sm={6} xs={12} className="mb-4">
-      <div className="product-card-modern" onClick={handleClick}>
-        
-        {hasDiscount && (
-          <span className="badge-discount">-{productItem.discount}%</span>
-        )}
-        
-        <div className="img-container">
-            <img
+    <article className="qm-drug-card" onClick={handleOpenDetail}>
+      {/* Top Badge Row */}
+      <div className="qm-drug-card-badges">
+        <div className="qm-drug-badges-left">
+          {productItem.isFeatured && <span className="qm-badge qm-badge-featured">Featured</span>}
+          {productItem.isPrescriptionRequired && <span className="qm-badge qm-badge-rx">Rx</span>}
+          {hasDiscount && (
+            <span className="qm-badge" style={{ background: '#14532d', color: '#fff' }}>
+              -{productItem.discount}%
+            </span>
+          )}
+        </div>
+        <span className="qm-badge qm-badge-unit">{productItem.volume || 'UNIT'}</span>
+      </div>
+
+      {/* Product Image */}
+      <div className="qm-drug-img-box">
+        {productItem.imgUrl && !imgError ? (
+          <img
             loading="lazy"
             src={productItem.imgUrl}
             alt={productItem.productName}
-            />
-        </div>
-        
-        <div className="product-info">
-            <h3 className="title" title={productItem.productName}>
-                {productItem.productName}
-            </h3>
-            {productItem.activeIngredient && (
-                <div style={{fontSize: "0.85rem", color: "#888", marginBottom: "8px", fontWeight: "300"}}>
-                    API: {productItem.activeIngredient}
-                </div>
-            )}
-            
-            <div className="price-row">
-                <span className="price">
-                    ₦{Number(productItem.price).toLocaleString()}
-                </span>
-                {hasDiscount && (
-                    <span className="original-price">
-                        ₦{Number(originalPrice).toLocaleString(undefined, { maximumFractionDigits: 0 })}
-                    </span>
-                )}
-            </div>
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <div className="qm-drug-img-fallback" aria-hidden="true">
+            <i className="fa-solid fa-capsules" />
+          </div>
+        )}
+      </div>
 
-            <button
-                className="add-to-cart-btn"
-                onClick={handleAdd}
-            >
-                <i className="fa fa-shopping-cart"></i> Add to cart
-            </button>
+      {/* Stock Pill */}
+      <div className="qm-drug-stock-row">
+        {isOutOfStock ? (
+          <span className="qm-badge qm-badge-out-stock">Out of stock</span>
+        ) : isLowStock ? (
+          <span className="qm-badge qm-badge-low-stock">Low stock · {stock} left</span>
+        ) : (
+          <span className="qm-badge qm-badge-in-stock">In stock</span>
+        )}
+      </div>
+
+      {/* Title & Active Ingredient */}
+      <div className="qm-drug-body">
+        <h3 className="qm-drug-title" title={productItem.productName}>
+          {productItem.productName}
+        </h3>
+        {productItem.activeIngredient ? (
+          <p className="qm-drug-api" title={productItem.activeIngredient}>
+            {productItem.activeIngredient}
+          </p>
+        ) : (
+          <p className="qm-drug-api">{productItem.category || 'Pharmacy essential'}</p>
+        )}
+
+        {/* Price Row */}
+        <div className="qm-drug-price-row">
+          <span className="qm-drug-price">{formatNaira(productItem.price)}</span>
+          {hasDiscount && (
+            <span className="qm-drug-old-price">{formatNaira(originalPrice)}</span>
+          )}
+          {!isOutOfStock && (
+            <span className="qm-drug-qty-meta">{stock} avail.</span>
+          )}
         </div>
       </div>
-    </Col>
+
+      {/* Action Buttons (Apex Style: Primary Add + WhatsApp Pharmacist) */}
+      <div className="qm-drug-actions" onClick={(e) => e.stopPropagation()}>
+        <button
+          type="button"
+          className="qm-pill-btn qm-pill-btn-primary qm-drug-add-btn"
+          disabled={isOutOfStock}
+          onClick={handleAdd}
+        >
+          {isOutOfStock ? 'Out of stock' : '+ Add to cart'}
+        </button>
+
+        <a
+          href={buildWhatsAppProductUrl(productItem.productName)}
+          target="_blank"
+          rel="noreferrer"
+          className="qm-pill-btn qm-pill-btn-whatsapp qm-drug-wa-btn"
+          title={`Chat with a pharmacist about ${productItem.productName} on WhatsApp`}
+          aria-label={`Chat with a pharmacist about ${productItem.productName} on WhatsApp`}
+        >
+          <i className="fa-brands fa-whatsapp" />
+          <span className="qm-wa-btn-label">WhatsApp</span>
+        </a>
+      </div>
+    </article>
   );
 };
 

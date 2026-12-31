@@ -1,0 +1,343 @@
+.qm-pdp-page {
+  padding-top: 26px;
+}
+
+.qm-pdp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 36px;
+  align-items: start;
+  margin-bottom: 36px;
+}
+
+.qm-pdp-media {
+  position: relative;
+  background: #fafcfb;
+  border: 1px solid var(--qm-border);
+  border-radius: 22px;
+  padding: 28px;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qm-pdp-media img {
+  max-width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+}
+
+.qm-pdp-media-badges {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.qm-pdp-title {
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  font-weight: 800;
+  color: var(--qm-ink);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.qm-pdp-api {
+  font-size: 0.94rem;
+  color: var(--qm-muted);
+  margin: 0 0 18px;
+}
+
+.qm-pdp-price-block {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.qm-pdp-price {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--qm-ink);
+}
+
+.qm-pdp-unit-note {
+  font-size: 0.86rem;
+  color: var(--qm-muted);
+  font-weight: 600;
+}
+
+/* Prescription Notice */
+.qm-rx-notice {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  margin-bottom: 20px;
+}
+
+.qm-rx-notice-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #b91c1c;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.qm-rx-notice strong {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 3px;
+  color: var(--qm-ink);
+}
+
+.qm-rx-notice p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--qm-ink-soft);
+}
+
+/* Stepper + Actions */
+.qm-pdp-action-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.qm-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--qm-border);
+  border-radius: 9999px;
+  background: #ffffff;
+  padding: 4px;
+}
+
+.qm-qty-stepper button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #f5f8f6;
+  color: var(--qm-ink);
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.qm-qty-stepper button:hover:not(:disabled) {
+  background: var(--qm-primary);
+  color: #ffffff;
+}
+
+.qm-qty-stepper button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.qm-qty-stepper input {
+  width: 48px;
+  text-align: center;
+  border: none;
+  background: transparent;
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--qm-ink);
+}
+
+.qm-qty-stepper input:focus {
+  outline: none;
+}
+
+.qm-pdp-add-btn {
+  flex: 1;
+  min-width: 190px;
+  height: 46px;
+}
+
+.qm-pdp-wa-btn {
+  height: 46px;
+}
+
+/* 4-Card Spec Grid */
+.qm-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.qm-spec-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--qm-border);
+  background: #fafcfb;
+}
+
+.qm-spec-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--qm-muted);
+  margin-bottom: 4px;
+}
+
+.qm-spec-card strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--qm-ink);
+}
+
+/* 3-Tab Info Panel */
+.qm-pdp-tabs-card {
+  border: 1px solid var(--qm-border);
+  border-radius: 20px;
+  background: #ffffff;
+  overflow: hidden;
+  margin-bottom: 36px;
+}
+
+.qm-pdp-tab-bar {
+  display: flex;
+  border-bottom: 1px solid var(--qm-border);
+  background: #fafcfb;
+  overflow-x: auto;
+}
+
+.qm-pdp-tab-bar button {
+  padding: 15px 22px;
+  border: none;
+  background: transparent;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--qm-muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+
+.qm-pdp-tab-bar button.active {
+  color: var(--qm-primary);
+  border-bottom-color: var(--qm-primary);
+  background: #ffffff;
+}
+
+.qm-pdp-tab-body {
+  padding: 24px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--qm-ink-soft);
+}
+
+.qm-details-dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  margin: 0;
+}
+
+.qm-details-dl dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--qm-muted);
+  font-weight: 700;
+}
+
+.qm-details-dl dd {
+  margin: 3px 0 0;
+  font-weight: 700;
+  color: var(--qm-ink);
+}
+
+.qm-usage-list {
+  padding-left: 20px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qm-usage-list li {
+  list-style: disc;
+}
+
+.qm-bundle-components {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qm-bundle-comp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1px solid var(--qm-border);
+  border-radius: 12px;
+  background: #fafcfb;
+}
+
+.qm-bundle-comp-row strong {
+  display: block;
+  color: var(--qm-ink);
+}
+
+.qm-bundle-comp-row span {
+  font-size: 0.8rem;
+  color: var(--qm-muted);
+}
+
+/* Sticky Mobile Action Bar */
+.qm-pdp-sticky-bar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .qm-pdp-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .qm-pdp-media {
+    min-height: 260px;
+  }
+  .qm-details-dl {
+    grid-template-columns: 1fr;
+  }
+  .qm-pdp-sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--qm-border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.08);
+  }
+  .qm-pdp-page {
+    padding-bottom: 64px;
+  }
+}

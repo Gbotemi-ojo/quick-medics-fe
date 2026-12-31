@@ -1,174 +1,229 @@
-/* --- Footer General Styles --- */
-.footer-container {
-    background-color: var(--white-color);
-    color: var(--gray-800);
-    position: relative;
+.qm-footer {
+  background: var(--qm-footer);
+  color: #d4dad6;
+  padding: 56px 0 28px;
+  margin-top: 0;
 }
 
-.footer-wave {
-    line-height: 0;
-    overflow: hidden;
+.qm-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 0.9fr 0.95fr 1.35fr;
+  gap: 36px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.footer-wave svg {
-    position: relative;
-    display: block;
-    width: calc(100% + 1.3px);
-    height: 80px; /* smaller wave height */
+.qm-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
-
-.footer-wave .shape-fill {
-    fill: var(--lime-500);
+.qm-footer-brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid rgba(91, 179, 24, 0.45);
 }
 
-.footer-content {
-    background-color: var(--white-color);
-    padding: 4rem 0;
+.qm-footer-brand h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.08rem;
+  font-weight: 800;
 }
 
-.footer-grid {
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    gap: 2rem;
+.qm-footer-brand span {
+  font-size: 0.74rem;
+  color: #86efac;
+  font-weight: 600;
 }
 
-@media (min-width: 768px) {
-    .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.qm-footer-bio {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #a3afa7;
+  margin-bottom: 16px;
 }
 
-@media (min-width: 1024px) {
-    .footer-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 3rem;
-    }
+.qm-footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  margin-bottom: 16px;
 }
 
-.footer-column .footer-logo {
-    font-size: 1.875rem;
-    font-weight: 700;
-    color: var(--lime-500);
-    margin-top: 0;
-    margin-bottom: 1rem;
+.qm-footer-contact a {
+  color: #e5ece7;
 }
 
-.footer-column .footer-about {
-    font-size: 0.875rem;
-    line-height: 1.5;
-    margin-bottom: 1.5rem;
-    color: var(--gray-700);
+.qm-footer-contact a:hover {
+  color: #86efac;
 }
 
-.footer-heading {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--lime-500);
-    margin-bottom: 1rem;
-    margin-top: 0;
+.qm-footer-socials {
+  display: flex;
+  gap: 10px;
 }
 
-.footer-column p {
-    font-size: 0.875rem;
-    line-height: 1.6;
-    margin: 0 0 0.5rem 0;
-    color: var(--gray-800);
+.qm-footer-socials a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: background 0.15s;
 }
 
-.footer-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.qm-footer-socials a:hover {
+  background: var(--qm-brand-green);
 }
 
-.footer-links li {
-    margin-bottom: 0.75rem;
+.qm-footer-col h4 {
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  margin: 0 0 14px;
+  letter-spacing: 0.01em;
 }
 
-.footer-links a, .email-link {
-    font-size: 0.875rem;
-    color: var(--gray-800);
-    transition: color 0.2s ease-in-out;
-    text-decoration: none;
+.qm-footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
 }
 
-.footer-links a:hover, .email-link:hover {
-    color: var(--lime-500);
+.qm-footer-col ul a {
+  color: #a3afa7;
+  font-size: 0.88rem;
+  transition: color 0.15s;
 }
 
-.social-links {
-    display: flex;
-    gap: 1rem;
+.qm-footer-col ul a:hover {
+  color: #ffffff;
 }
 
-.social-links a {
-    color: var(--lime-500);
-    transition: color 0.2s ease-in-out;
+.qm-hours-list li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: #8e9b93;
 }
 
-.social-links a:hover {
-    color: var(--gray-800);
+.qm-hours-list li.today {
+  color: #ffffff;
+  font-weight: 800;
 }
 
-/* --- Footer Bottom Bar --- */
-.footer-bottom {
-    background-color: var(--lime-500);
-    padding: 1.5rem 0;
-    font-size: 0.875rem;
-    color: var(--white-color);
+.qm-outlet-card {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.footer-bottom-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    text-align: center;
+.qm-outlet-card strong {
+  display: block;
+  color: #ffffff;
+  font-size: 0.84rem;
+  margin-bottom: 4px;
 }
 
-@media (min-width: 768px) {
-    .footer-bottom-content {
-        flex-direction: row;
-        justify-content: space-between;
-    }
+.qm-outlet-card p {
+  font-size: 0.78rem;
+  color: #a3afa7;
+  margin: 0 0 8px;
+  line-height: 1.45;
 }
 
-.footer-bottom p {
-    margin: 0;
+.qm-outlet-actions {
+  display: flex;
+  gap: 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
-.bottom-links {
-    display: flex;
-    gap: 1.5rem;
+.qm-outlet-actions a {
+  color: #86efac;
 }
 
-.bottom-links a {
-    color: var(--white-color);
-    transition: color 0.2s ease-in-out;
-    text-decoration: none;
-}
-.bottom-links a:hover {
-    color: var(--gray-800);
+.qm-outlet-actions a:hover {
+  text-decoration: underline;
 }
 
-/* --- Floating WhatsApp Icon --- */
-.whatsapp-float {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background-color: #25D366;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-    z-index: 100;
-    transition: transform 0.2s ease-in-out;
+.qm-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 22px;
+  font-size: 0.82rem;
+  color: #8e9b93;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.whatsapp-float:hover {
-    transform: scale(1.1);
+.qm-footer-bottom p {
+  margin: 0;
+}
+
+.qm-footer-bottom-links {
+  display: flex;
+  gap: 18px;
+}
+
+.qm-footer-bottom-links a:hover {
+  color: #ffffff;
+}
+
+.qm-whatsapp-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.38);
+  z-index: 50;
+  transition: transform 0.16s ease;
+}
+
+.qm-whatsapp-float:hover {
+  transform: scale(1.06);
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .qm-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .qm-footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .qm-whatsapp-float {
+    bottom: 74px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+  }
 }
