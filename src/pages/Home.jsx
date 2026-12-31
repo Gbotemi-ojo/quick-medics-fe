@@ -49,6 +49,8 @@ const Home = () => {
   const [catalogTotalPages, setCatalogTotalPages] = useState(1);
   const [catalogTotalItems, setCatalogTotalItems] = useState(0);
   const [catalogLoading, setCatalogLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState(false);
+  const [retryTick, setRetryTick] = useState(0);
 
   // Reset page when search query changes
   useEffect(() => {
@@ -103,13 +105,14 @@ const Home = () => {
     return () => {
       active = false;
     };
-  }, []);
+  }, [retryTick]);
 
   // Load All Medications or Search Results (20/page)
   useEffect(() => {
     let active = true;
     const loadCatalog = async () => {
       setCatalogLoading(true);
+      setCatalogError(false);
       try {
         const res = await fetchDrugsCatalog({
           page: catalogPage,
@@ -124,6 +127,7 @@ const Home = () => {
         setCatalogTotalPages(Number(res.totalPages || 1));
       } catch (err) {
         console.error('Catalog load error:', err);
+        if (active) setCatalogError(true);
       } finally {
         if (active) setCatalogLoading(false);
       }
@@ -133,7 +137,7 @@ const Home = () => {
     return () => {
       active = false;
     };
-  }, [catalogPage, searchQuery]);
+  }, [catalogPage, searchQuery, retryTick]);
 
   const handlePageChange = (page) => {
     setCatalogPage(page);
@@ -288,6 +292,30 @@ const Home = () => {
 
           {catalogLoading ? (
             <ProductSkeletonGrid count={8} />
+          ) : catalogError ? (
+            <div
+              style={{
+                textAlign: 'center',
+                padding: '44px 20px',
+                border: '1px solid var(--qm-border)',
+                borderRadius: '18px',
+                background: '#fafcfb',
+              }}
+            >
+              <h3 style={{ fontWeight: 800, marginBottom: '8px' }}>
+                Could not load medications right now
+              </h3>
+              <p style={{ color: 'var(--qm-muted)', marginBottom: '18px' }}>
+                Please check your connection and try again.
+              </p>
+              <button
+                type="button"
+                className="qm-pill-btn qm-pill-btn-primary"
+                onClick={() => setRetryTick((t) => t + 1)}
+              >
+                Retry loading catalog
+              </button>
+            </div>
           ) : (
             <>
               <div className="qm-product-grid">

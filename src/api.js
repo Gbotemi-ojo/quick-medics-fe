@@ -1,5 +1,10 @@
+const isLocalhost =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
 export const EXTERNAL_API_URL =
-  process.env.REACT_APP_API_URL || 'https://quick-medics-be.vercel.app/api';
+  process.env.REACT_APP_API_URL ||
+  (isLocalhost ? 'https://quick-medics-be.vercel.app/api' : '/api');
 
 export const WHATSAPP_NUMBER = '2348163943804';
 export const PHONE_DISPLAY = '0816 394 3804';
